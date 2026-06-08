@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Odoo generated files
+*.log
+*.pid
+.sessions/
+filestore/
+
+# PostgreSQL / database backups
+*.dump
+*.backup
+*.sql
+postgres-data/
+db-data/
+
+# Docker local data
+docker-data/
+odoo-web-data/
+volumes/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.secret
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*~
+
+# Node
+node_modules/

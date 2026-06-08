@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_lead_form_inherit_hospital_pulse" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.hospital.pulse</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='priority']" position="after">
+
+                <field name="is_critical_iot_alert" invisible="1"/>
+
+                <separator string="PROJECT PULSE - IOT VITALS"/>
+
+                <div class="o_row">
+                    <label
+                        for="patient_heart_rate"
+                        string="Patient Heart Rate (BPM)"
+                        class="fw-bold"
+                    />
+
+                    <field
+                        name="patient_heart_rate"
+                        class="oe_inline"
+                        invisible="is_critical_iot_alert"
+                    />
+
+                    <field
+                        name="patient_heart_rate"
+                        class="oe_inline text-danger fw-bold"
+                        invisible="not is_critical_iot_alert"
+                    />
+                </div>
+
+                <div
+                    class="alert alert-danger fw-bold mt-2"
+                    role="alert"
+                    invisible="not is_critical_iot_alert"
+                >
+                    SYSTEM OVERRIDE: CRITICAL VITALS DETECTED.
+                </div>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
